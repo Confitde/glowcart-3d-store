@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | GlowCart</title>
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-left">
+            <a href="index.html" class="logo">GlowCart.</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html">Home</a>
+            <a href="products.html" class="active">Shop</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="nav-right">
+            <a href="cart.html" class="cart-icon">
+                🛒 <span class="cart-count" id="navCartCount">0</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        
+        <div class="page-header" data-aos="fade-down">
+            <h1 class="hero-title" style="font-size: 3rem;">Shop All <span>Products</span></h1>
+            <p>Elevate your skincare routine with our luxurious collection.</p>
+        </div>
+
+        <!-- Products List -->
+        <section class="products-section" style="padding-top: 0;">
+            <div class="product-grid">
+                
+                <!-- Product 1 -->
+                <div class="product-card glass-panel" data-tilt data-aos="zoom-in" data-aos-delay="0">
+                    <span class="product-badge">Bestseller</span>
+                    <div class="product-image-container">
+                        <img src="assets/images/product1.png" alt="Organic Face Cream" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Organic Face Cream</h3>
+                        <div class="product-price">$45.00</div>
+                        <button class="btn" onclick="addToCart('p1', 'Organic Face Cream', 45.00, 'assets/images/product1.png')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card glass-panel" data-tilt data-aos="zoom-in" data-aos-delay="100">
+                    <div class="product-image-container">
+                        <img src="assets/images/product2.png" alt="Hydrating Facial Mist" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Hydrating Facial Mist</h3>
+                        <div class="product-price">$28.00</div>
+                        <button class="btn" onclick="addToCart('p2', 'Hydrating Facial Mist', 28.00, 'assets/images/product2.png')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card glass-panel" data-tilt data-aos="zoom-in" data-aos-delay="200">
+                    <span class="product-badge" style="background:#ff8a80;">New</span>
+                    <div class="product-image-container">
+                        <img src="assets/images/product3.png" alt="Eye Contour Roller" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Eye Contour Roller</h3>
+                        <div class="product-price">$35.00</div>
+                        <button class="btn" onclick="addToCart('p3', 'Eye Contour Roller', 35.00, 'assets/images/product3.png')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 4: Hero Product Reused -->
+                <div class="product-card glass-panel" data-tilt data-aos="zoom-in" data-aos-delay="300">
+                    <span class="product-badge" style="background:#d81b60;">Sale</span>
+                    <div class="product-image-container">
+                        <img src="assets/images/hero.png" alt="Luxury Serum Bottle" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Rose Gold Miracle Serum</h3>
+                        <div class="product-price" style="display: flex; gap: 10px; justify-content: center;">
+                            <span style="text-decoration: line-through; color: #999;">$95.00</span> 
+                            <span>$75.00</span>
+                        </div>
+                        <button class="btn" onclick="addToCart('p4', 'Rose Gold Miracle Serum', 75.00, 'assets/images/hero.png')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 5: Dummy -->
+                <div class="product-card glass-panel" data-tilt data-aos="zoom-in" data-aos-delay="400">
+                    <div class="product-image-container">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #fce4ec, #f5f5dc); border-radius: 12px; display: flex; align-items:center; justify-content:center; color: #d81b60; font-weight:bold;">Toner</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Balancing Rose Toner</h3>
+                        <div class="product-price">$22.00</div>
+                        <button class="btn" onclick="addToCart('p5', 'Balancing Rose Toner', 22.00, '')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 6: Dummy -->
+                <div class="product-card glass-panel" data-tilt data-aos="zoom-in" data-aos-delay="500">
+                    <span class="product-badge" style="background:#333;">Only 2 left</span>
+                    <div class="product-image-container">
+                        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #f5f5dc, #e0f7fa); border-radius: 12px; display: flex; align-items:center; justify-content:center; color: #00838f; font-weight:bold;">Cleanser</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Gentle Oat Cleanser</h3>
+                        <div class="product-price">$18.00</div>
+                        <button class="btn" onclick="addToCart('p6', 'Gentle Oat Cleanser', 18.00, '')">Add to Cart</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>GlowCart.</h4>
+                <p>Bringing premium, natural skincare directly to your doorstep. Glow better every day.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 GlowCart. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

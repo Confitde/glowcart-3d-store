@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowCart | Premium Skincare</title>
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-left">
+            <a href="index.html" class="logo">GlowCart.</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html" class="active">Home</a>
+            <a href="products.html">Shop</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="nav-right">
+            <a href="cart.html" class="cart-icon">
+                🛒 <span class="cart-count" id="navCartCount">0</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content" data-aos="fade-right">
+                <h1 class="hero-title">Glow Better,<br><span>Feel Better ✨</span></h1>
+                <p class="hero-subtitle">Discover our premium range of organic, dermatologist-tested skincare designed specifically to nourish, hydrate, and rejuvenate your skin naturally.</p>
+                <a href="products.html" class="btn">Shop Now</a>
+            </div>
+            <div class="hero-image-wrapper" data-aos="fade-left" data-aos-delay="200">
+                <img src="assets/images/hero.png" alt="Luxury Serum Bottle" class="floating-product">
+            </div>
+        </section>
+
+        <!-- Values Section -->
+        <section class="features">
+            <div class="feature-box glass-panel" data-aos="fade-up" data-aos-delay="0">
+                <div class="feature-icon">🌿</div>
+                <h3>100% Natural</h3>
+                <p>Pure, organic ingredients sourced from nature.</p>
+            </div>
+            <div class="feature-box glass-panel" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-icon">👩‍⚕️</div>
+                <h3>Derm-Tested</h3>
+                <p>Clinically proven and dermatologist approved.</p>
+            </div>
+            <div class="feature-box glass-panel" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-icon">🐰</div>
+                <h3>Cruelty-Free</h3>
+                <p>We love animals. No testing on our furry friends.</p>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="products-section">
+            <h2 class="section-title" data-aos="fade-up">Featured Essentials</h2>
+            <div class="product-grid">
+                
+                <div class="product-card glass-panel" data-tilt data-aos="zoom-in" data-aos-delay="0">
+                    <span class="product-badge">Bestseller</span>
+                    <div class="product-image-container">
+                        <img src="assets/images/product1.png" alt="Organic Face Cream" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Organic Face Cream</h3>
+                        <div class="product-price">$45.00</div>
+                        <button class="btn" onclick="addToCart('p1', 'Organic Face Cream', 45.00, 'assets/images/product1.png')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card glass-panel" data-tilt data-aos="zoom-in" data-aos-delay="100">
+                    <div class="product-image-container">
+                        <img src="assets/images/product2.png" alt="Hydrating Mist" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Hydrating Facial Mist</h3>
+                        <div class="product-price">$28.00</div>
+                        <button class="btn" onclick="addToCart('p2', 'Hydrating Facial Mist', 28.00, 'assets/images/product2.png')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card glass-panel" data-tilt data-aos="zoom-in" data-aos-delay="200">
+                    <span class="product-badge" style="background:#ff8a80;">New</span>
+                    <div class="product-image-container">
+                        <img src="assets/images/product3.png" alt="Eye Contour Roller" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Eye Contour Roller</h3>
+                        <div class="product-price">$35.00</div>
+                        <button class="btn" onclick="addToCart('p3', 'Eye Contour Roller', 35.00, 'assets/images/product3.png')">Add to Cart</button>
+                    </div>
+                </div>
+
+            </div>
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="products.html" class="btn btn-outline">View All Products</a>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <h2 class="section-title" data-aos="fade-up">Loved by Thousands</h2>
+            <div class="testimonial-grid">
+                
+                <div class="testimonial-card glass-panel" data-aos="fade-right">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"The Organic Face Cream has completely transformed my skin. It's so hydrating and smells heavenly. I'm glowing!"</p>
+                    <p class="testimonial-author">- Sarah Jenkins</p>
+                </div>
+
+                <div class="testimonial-card glass-panel" data-aos="fade-left" data-aos-delay="100">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"I carry the hydrating mist everywhere. It gives me a fresh, dewy look throughout the day. Absolutely premium quality."</p>
+                    <p class="testimonial-author">- Emily Chen</p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>GlowCart.</h4>
+                <p>Bringing premium, natural skincare directly to your doorstep. Glow better every day.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 GlowCart. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

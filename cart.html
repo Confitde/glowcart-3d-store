@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | GlowCart</title>
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-left">
+            <a href="index.html" class="logo">GlowCart.</a>
+        </div>
+        <div class="nav-center">
+            <a href="index.html">Home</a>
+            <a href="products.html">Shop</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="nav-right">
+            <a href="cart.html" class="cart-icon">
+                🛒 <span class="cart-count" id="navCartCount">0</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        
+        <div class="page-header" data-aos="fade-down">
+            <h1 class="hero-title" style="font-size: 3rem;">Your <span>Cart</span></h1>
+        </div>
+
+        <div class="cart-container">
+            <!-- Cart Items -->
+            <div class="cart-items" id="cartItemsList" data-aos="fade-right" data-aos-delay="100">
+                <!-- Dynamically populated by JavaScript -->
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="cart-summary glass-panel" data-aos="fade-left" data-aos-delay="200">
+                <h3 style="margin-bottom: 20px; font-size: 1.5rem;">Order Summary</h3>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="cartSummaryTotal">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>Free</span>
+                </div>
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span id="cartTotalDisplay">$0.00</span>
+                </div>
+                <!-- Proceed to checkout -->
+                <a href="checkout.html" class="btn" onclick="return window.getCart && window.getCart().length > 0 ? true : (alert('Cart is empty!'), false);">Proceed to Checkout</a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>GlowCart.</h4>
+                <p>Bringing premium, natural skincare directly to your doorstep. Glow better every day.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 GlowCart. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Additional sync for the exact Total display
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new MutationObserver(() => {
+                document.getElementById('cartTotalDisplay').textContent = document.getElementById('cartSummaryTotal').textContent;
+            });
+            const target = document.getElementById('cartSummaryTotal');
+            if (target) {
+                observer.observe(target, { childList: true, characterData: true, subtree: true });
+                document.getElementById('cartTotalDisplay').textContent = target.textContent;
+            }
+        });
+    </script>
+</body>
+</html>
